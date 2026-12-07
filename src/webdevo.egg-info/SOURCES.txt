@@ -1,0 +1,14 @@
+pyproject.toml
+src/webdevo/__init__.py
+src/webdevo/books.py
+src/webdevo/config.py
+src/webdevo/models.py
+src/webdevo/parser.py
+src/webdevo/plan.py
+src/webdevo/planner.py
+src/webdevo.egg-info/PKG-INFO
+src/webdevo.egg-info/SOURCES.txt
+src/webdevo.egg-info/dependency_links.txt
+src/webdevo.egg-info/top_level.txt
+tests/test_parser.py
+tests/test_planner.py
