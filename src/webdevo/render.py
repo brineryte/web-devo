@@ -54,8 +54,11 @@ def render_paragraph(para: Paragraph) -> str:
 def render_day(day: Day, labels: dict[str, str]) -> str:
     """Return the <body> contents for one day. `labels` maps a book code to
     its chapter label ('Psalm' for PSA, otherwise the book name)."""
-    out = [f"<h1>{_text(f'Day {day.number}: {day.label}')}</h1>"]
+    out = [f"<h1>{_text(day.title)}</h1>"]
     for ch in day.chapters:
-        out.append(f"<h2>{_text(labels[ch.book_code].upper())} {ch.number}</h2>")
+        heading = f"{labels[ch.book_code].upper()} {ch.number}"
+        if ch.span:
+            heading += f":{ch.span}"
+        out.append(f"<h2>{_text(heading)}</h2>")
         out.extend(render_paragraph(p) for p in ch.paragraphs)
     return "\n".join(out)

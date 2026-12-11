@@ -27,6 +27,7 @@ class Chapter:
     book_code: str
     number: int
     paragraphs: list[Paragraph] = field(default_factory=list)
+    span: str | None = None  # set only for partial chapters, e.g. "1–17"
 
     @property
     def ref(self) -> ChapterRef:

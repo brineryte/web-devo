@@ -51,3 +51,7 @@ assert len(BOOKS) == 66, f"expected 66 books, got {len(BOOKS)}"
 
 BOOK_BY_CODE: dict[str, BookInfo] = {b.code: b for b in BOOKS}
 BOOK_INDEX: dict[str, int] = {b.code: i for i, b in enumerate(BOOKS)}
+
+# Books where "Jude 1 to 7" means verses, not chapters.
+SINGLE_CHAPTER = {"OBA", "PHM", "2JN", "3JN", "JUD"}
+assert SINGLE_CHAPTER <= BOOK_BY_CODE.keys()
