@@ -6,6 +6,7 @@ from pathlib import Path
 
 from ebooklib import epub
 
+from .cover import make_cover
 from .config import AUTHOR, DATA_DIR, OUTPUT_DIR
 from .parser import load_all
 from .plan import Day, resolve
@@ -71,6 +72,7 @@ def build(spec: PlanSpec, out_path: Path | None = None) -> Path:
 
     css = epub.EpubItem(uid="style", file_name="style/main.css", media_type="text/css", content=CSS)
     book.add_item(css)
+    book.set_cover("cover.jpg", make_cover(spec.title, f"{len(days)} Days", spec.label_style))
 
     credit = f"<p>{escape(spec.credit)}</p>" if spec.credit else ""
     title_page = epub.EpubHtml(title=spec.title, file_name="title.xhtml", lang="en")
