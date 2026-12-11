@@ -32,6 +32,7 @@ p.q3 { margin: 0 0 0 4em; text-indent: -1em; }
 p.li { margin-left: 1.5em; text-indent: -1em; }
 p.d { font-style: italic; text-align: center; margin: 0.5em 0; }
 p.sp { font-style: italic; font-size: 0.9em; margin: 0.9em 0 0.2em; }
+p.idx { text-indent: 0; line-height: 1.8; }
 sup.v { font-size: 0.65em; font-weight: bold; vertical-align: super;
         line-height: 0; margin-right: 0.2em; }
 """
@@ -51,14 +52,21 @@ def render_paragraph(para: Paragraph) -> str:
     return f'<p class="{css_class}">{" ".join(pieces)}</p>'
 
 
-def render_day(day: Day, labels: dict[str, str]) -> str:
-    """Return the <body> contents for one day. `labels` maps a book code to
+def chapter_anchor(book_code: str, number: int) -> str:
+    return f"{book_code}-{number}"
+
+
+def render_day(day: Day, labels: dict[str, str], anchors: bool = False) -> str:
+    """Return the <body> contents for one day. With `anchors`, each chapter
+    heading gets an id like 'GEN-1' (only valid when no chapter is split
+    across days). `labels` maps a book code to
     its chapter label ('Psalm' for PSA, otherwise the book name)."""
     out = [f"<h1>{_text(day.title)}</h1>"]
     for ch in day.chapters:
         heading = f"{labels[ch.book_code].upper()} {ch.number}"
         if ch.span:
             heading += f":{ch.span}"
-        out.append(f"<h2>{_text(heading)}</h2>")
+        attr = f' id="{chapter_anchor(ch.book_code, ch.number)}"' if anchors else ""
+        out.append(f"<h2{attr}>{_text(heading)}</h2>")
         out.extend(render_paragraph(p) for p in ch.paragraphs)
     return "\n".join(out)
