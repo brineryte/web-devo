@@ -1,5 +1,4 @@
-# web-devo
-
+# Bible Reading Plan Renderer
 Generate Kindle-friendly, reflowable EPUBs of the [World English Bible](https://ebible.org/) (WEB) as devotional Bible reading plans.
 
 The WEB is a public-domain modern-English translation. This project parses its USFM source files and packages the text into one-page-per-day EPUBs, with a table of contents built for navigating a year-long reading habit on an e-reader.
